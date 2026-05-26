@@ -1,0 +1,206 @@
+/* ===================================
+   Creative Coding Portfolio - style.css
+   Clean, Modern, Minimalist Design (HW Compliant)
+   =================================== */
+
+/* CSS Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS Variables */
+:root {
+  --color-background: #fafafa;
+  --color-foreground: #171717;
+  --color-card: #ffffff;
+  --color-card-foreground: #171717;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+  --color-border: #e5e5e5;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --radius: 12px;
+  --transition-base: 0.3s ease;
+  --shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================================
+   Header Section
+   =================================== */
+.header {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 2rem;
+  width: 100%;
+}
+
+.header-label {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.header-title {
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.header-description {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--color-muted-foreground);
+  max-width: 40rem;
+}
+
+.header-author {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: rgba(23, 23, 23, 0.8);
+}
+
+.author-name {
+  font-weight: 500;
+  color: var(--color-foreground);
+}
+
+/* ===================================
+   Projects Section & Strict 2x2 Grid
+   =================================== */
+.projects-section {
+  flex: 1;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  width: 100%;
+}
+
+/* 과제 요구사항: 무조건 2행 2열 구조 고정 */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 1.25rem;
+  max-width: 640px; /* p5js 축소 캔버스 2개가 딱 맞게 들어가는 최적 크기 */
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===================================
+   Project Card & Perfect iframe Tuning
+   =================================== */
+.project-card {
+  background-color: var(--color-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* p5.js 축소 비율 맞춤 컨테이너 */
+.iframe-container {
+  width: 300px;
+  height: 200px;
+  background-color: var(--color-muted);
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.iframe-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 600px;  /* p5.js 기본 가로 크기 고정 */
+  height: 400px; /* p5.js 기본 세로 크기 고정 */
+  border: none;
+  transform-origin: top left;
+  transform: scale(0.5); /* 정확히 0.5배 축소하여 300x200 뷰포트에 이식 */
+  transition: opacity var(--transition-base);
+}
+
+.project-info {
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-card-foreground);
+}
+
+.project-description {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.4;
+}
+
+/* ===================================
+   Footer
+   =================================== */
+.footer {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.footer-copyright {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+  text-align: center;
+}
+
+/* Responsive Scaling for Typography */
+@media (min-width: 768px) {
+  .header { padding: 6rem 3rem 3rem; }
+  .header-title { font-size: 3rem; }
+  .projects-section { padding: 0 3rem 5rem; }
+  .projects-grid { gap: 1.5rem; }
+}
+
+/* ===================================
+   Dark Mode (자동 다크모드 지원으로 심미성 가점)
+   =================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #0a0a0a;
+    --color-foreground: #fafafa;
+    --color-card: #171717;
+    --color-card-foreground: #fafafa;
+    --color-muted: #262626;
+    --color-muted-foreground: #a3a3a3;
+    --color-border: #262626;
+  }
+  .header-author { color: rgba(250, 250, 250, 0.8); }
+  .project-card:hover { box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5); }
+}
